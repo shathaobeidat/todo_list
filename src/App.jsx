@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route, Link } from 'react-router-dom'
+import { Routes, Route, NavLink } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import TodoPage from './pages/TodoPage.jsx'
 
@@ -24,25 +24,30 @@ function App() {
 
   return (
     <div className="app">
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/todos">Todo List</Link>
+      <nav className="navbar">
+        <span className="logo">✔ TodoApp</span>
+        <div className="nav-links">
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/todos">Todo List</NavLink>
+        </div>
       </nav>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route
-          path="/todos"
-          element={
-            <TodoPage
-              todos={todos}
-              onAdd={addTodo}
-              onDelete={deleteTodo}
-              onToggle={toggleTodo}
-            />
-          }
-        />
-      </Routes>
+      <main className="content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/todos"
+            element={
+              <TodoPage
+                todos={todos}
+                onAdd={addTodo}
+                onDelete={deleteTodo}
+                onToggle={toggleTodo}
+              />
+            }
+          />
+        </Routes>
+      </main>
     </div>
   )
 }

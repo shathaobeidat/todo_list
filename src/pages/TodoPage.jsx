@@ -11,17 +11,24 @@ function TodoPage({ todos, onAdd, onDelete, onToggle }) {
     setText('')
   }
 
-  return (
-    <div>
-      <h1>My Todos</h1>
+  const doneCount = todos.filter((todo) => todo.completed).length
 
-      <form onSubmit={handleSubmit}>
+  return (
+    <div className="todo-card">
+      <div className="todo-header">
+        <h1>My Tasks</h1>
+        <span className="badge">
+          {doneCount} / {todos.length} done
+        </span>
+      </div>
+
+      <form className="todo-form" onSubmit={handleSubmit}>
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Add a new task..."
+          placeholder="What do you need to do?"
         />
-        <button type="submit">Add</button>
+        <button type="submit" className="btn">Add</button>
       </form>
 
       <TodoList todos={todos} onDelete={onDelete} onToggle={onToggle} />

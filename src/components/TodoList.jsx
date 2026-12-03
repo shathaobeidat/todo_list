@@ -2,11 +2,11 @@ import TodoItem from './TodoItem.jsx'
 
 function TodoList({ todos, onDelete, onToggle }) {
   if (todos.length === 0) {
-    return <p>No tasks yet.</p>
+    return <p className="empty">No tasks yet. Add your first one above!</p>
   }
 
   return (
-    <ul>
+    <ul className="todo-list">
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}

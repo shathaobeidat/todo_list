@@ -1,13 +1,17 @@
 function TodoItem({ todo, onDelete, onToggle }) {
   return (
-    <li>
-      <input
-        type="checkbox"
-        checked={todo.completed}
-        onChange={() => onToggle(todo.id)}
-      />
-      <span className={todo.completed ? 'done' : ''}>{todo.text}</span>
-      <button onClick={() => onDelete(todo.id)}>Delete</button>
+    <li className={todo.completed ? 'todo-item done' : 'todo-item'}>
+      <label>
+        <input
+          type="checkbox"
+          checked={todo.completed}
+          onChange={() => onToggle(todo.id)}
+        />
+        <span>{todo.text}</span>
+      </label>
+      <button className="delete-btn" onClick={() => onDelete(todo.id)}>
+        ✕
+      </button>
     </li>
   )
 }
